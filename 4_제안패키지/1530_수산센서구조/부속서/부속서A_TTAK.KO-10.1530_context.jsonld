@@ -1,0 +1,52 @@
+{
+  "$comment": "TTAK.KO-10.1530 부속서 A — JSON-LD @context (본 부속서는 표준 내용의 일부임). 이용조건(라이선스): CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/. 정본은 표준 부속서 수록본이며 이 파일은 기계 처리용 제공본이다(운영요령 제19조의3제2항). 근거: 운영요령 제19조의3제7항, 작성지침 6.6.",
+  "http://purl.org/dc/terms/license": { "@id": "https://creativecommons.org/licenses/by/4.0/" },
+  "@context": {
+    "@version": 1.1,
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "dct": "http://purl.org/dc/terms/",
+    "koai": "https://std.tta.or.kr/ns/koai#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+    "Section": { "@id": "koai:WaterTank", "@context": { "SectionID": "dct:identifier" } },
+    "Device": { "@id": "sosa:Sensor", "@context": { "SectionID": "koai:sectionRef", "DeviceID": "dct:identifier" } },
+    "Observation": { "@id": "sosa:Observation", "@context": { "SectionID": "koai:sectionRef", "DeviceID": "koai:deviceRef" } },
+
+    "SectionName": "dct:title",
+    "FishType": "koai:fishType",
+    "FishNum": { "@id": "koai:fishCount", "@type": "xsd:integer" },
+    "FishAge": { "@id": "koai:fishAge", "@type": "xsd:integer" },
+    "Area": { "@id": "koai:rearingArea", "@type": "xsd:decimal" },
+    "Density": { "@id": "koai:rearingDensity", "@type": "xsd:decimal" },
+    "WaterTankType": "koai:waterTankType",
+    "Class": "koai:deviceClass",
+    "Type": { "@id": "koai:sensorType", "@type": "xsd:short" },
+    "DeviceName": "dct:title",
+    "ModelName": "koai:modelName",
+    "ModelNum": "koai:modelNumber",
+    "ManufName": "koai:manufacturer",
+    "ReptIntrv": { "@id": "koai:reportInterval", "@type": "xsd:short" },
+    "ValueUnit": { "@id": "qudt:unit", "@type": "@id" },
+    "ValueUnitCode": { "@id": "qudt:ucumCode", "@type": "qudt:UCUMcs" },
+    "ValueType": { "@id": "koai:valueType", "@type": "xsd:short" },
+    "InstallTime": { "@id": "dct:created", "@type": "xsd:dateTime" },
+    "LocX": { "@id": "koai:locX", "@type": "xsd:integer" },
+    "LocY": { "@id": "koai:locY", "@type": "xsd:integer" },
+    "InstallName": "koai:installLocationName",
+    "InstallStatus": "koai:installStatus",
+    "DevOperStatus": "koai:operationStatus",
+    "SensingTime": { "@id": "sosa:resultTime", "@type": "xsd:dateTime" },
+    "Value": "sosa:hasSimpleResult",
+    "ValueState": { "@id": "koai:validityLevel", "@type": "xsd:short" },
+    "Status": "koai:sensorStatus"
+  },
+  "_meta": {
+    "standard": "TTAK.KO-10.1530",
+    "title": "유수식 스마트 수산양식 시스템의 센서 데이터 구조",
+    "profile": "② 자기기술형 레코드",
+    "note": "SectionID·DeviceID는 객체마다 뜻이 달라 객체별 범위(type-scoped context)로 매핑한다 — 레코드에 @type(Section·Device·Observation)이 있어야 한다. 코드 값은 원 표준 코드표를 따른다(xs:NMTOKEN은 0x01 형식 문자열, xs:short는 정수).",
+    "unitNote": "단위는 두 경로로 표기한다. ValueUnit=qudt:unit(QUDT 단위 IRI, 규범) / ValueUnitCode=qudt:ucumCode(UCUM 코드 문자열). 후자는 이 @context를 해석하지 않는 소비자(센서 게이트웨이·기존 계측 시스템)를 위한 것이다. 원 표준 ValueUnit 코드 값(0x01~0x0E)과의 대응은 부속서 C. 탁도(NTU)는 UCUM 미정의로 IRI 경로만 가능."
+  }
+}
